@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ListingIQ Dashboard</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%234f46e5'/><text x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>IQ</text></svg>">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#f6f7fb}iframe{border:0;width:100%;height:100%;display:block}</style>
+<title>ListingRank Dashboard</title>
+<style>html,body{margin:0;height:100%;background:#f6f7fb}iframe{border:0;width:100%;height:100%;display:block}</style>
 </head>
 <body>
-<iframe id="f" title="ListingIQ Dashboard" allow="clipboard-write"></iframe>
+<iframe id="f" title="ListingRank Dashboard" allow="clipboard-write"></iframe>
 <script>
 var WEBAPP = 'https://script.google.com/macros/s/AKfycbxtdShO0OVrjWPy3FIridY8J-VksL8ZMStii2aY5NL6bJA7F3w-PathvGqbQBgdMoci/exec';
 var c = new URLSearchParams(location.search).get('c') || '';
-document.getElementById('f').src = WEBAPP + '?app=1' + (c ? '&c=' + encodeURIComponent(c) : '');
 if (c) history.replaceState(null, '', location.pathname);
+function open_(u) { document.getElementById('f').src = u + '?app=1' + (c ? '&c=' + encodeURIComponent(c) : ''); }
+// website (index.html) wala hi web app link istemal karo, taake dono hamesha ek hi deployment par hon
+fetch('index.html', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+  var m = t.match(/https:\/\/script\.google\.com\/macros\/s\/[^"'?\s]+\/exec/);
+  open_(m ? m[0] : WEBAPP);
+}).catch(function () { open_(WEBAPP); });
 </script>
 </body>
 </html>
